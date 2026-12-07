@@ -1,0 +1,36 @@
+<UserControl x:Class="MAMO.Desktop.Views.RoadmapView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="خطة استكمال الوحدات التجارية (المراحل 2 إلى 6)" FontSize="24" FontWeight="Bold" />
+            <TextBlock Text="هذه المرحلة الأولى أسست البنية المركزية وقاعدة البيانات والخادم المحلي وتطبيق Android المرتبط؛ وفيما يلي الوحدات المجدولة للمراحل القادمة:"
+                       FontSize="13" Foreground="{StaticResource SlateMutedBrush}" Margin="0,6,0,18" />
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="المرحلة الثانية: المنتجات والمخزون والمبيعات والمشتريات" FontSize="16" FontWeight="Bold" />
+                    <TextBlock Text="جداول المنتجات والوحدات المتعددة لمواد البناء والخردوات مهيأة في SQLite؛ وسيتم تفعيل واجهات الكاشير، الباركود، الفواتير الحرارية 58/80mm وA4، ومتوسط التكلفة المرجح المتحرك."
+                               FontSize="13" Foreground="{StaticResource SlateMutedBrush}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="المرحلة الثالثة: العملاء والموردون والديون والصندوق والمصروفات" FontSize="16" FontWeight="Bold" />
+                    <TextBlock Text="شاشات كشوفات الحساب، الدفعات الجزئية، إغلاق الوردية ومطابقة الصندوق، وفصل سحوبات المالك عن المصروفات التشغيلية."
+                               FontSize="13" Foreground="{StaticResource SlateMutedBrush}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="المرحلة الرابعة والخامسة: التقارير والجرد والنسخ الاحتياطي التلقائي" FontSize="16" FontWeight="Bold" />
+                    <TextBlock Text="تصدير PDF وExcel، الجرد والتسويات المخزنية، والنسخ الاحتياطي المجدول وفحص سلامته وحفظه على قرص خارجي أو USB."
+                               FontSize="13" Foreground="{StaticResource SlateMutedBrush}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

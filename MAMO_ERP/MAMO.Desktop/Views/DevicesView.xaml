@@ -1,0 +1,111 @@
+<UserControl x:Class="MAMO.Desktop.Views.DevicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <DockPanel Margin="0,0,0,18">
+                <StackPanel DockPanel.Dock="Right">
+                    <TextBlock Text="إدارة الأجهزة المتصلة" FontSize="24" FontWeight="Bold" />
+                    <TextBlock Text="ربط هواتف Android برمز QR أو رمز مؤقت ومراقبة حالة الاتصال (متصل، يعيد الاتصال، غير متصل)"
+                               FontSize="13" Foreground="{StaticResource SlateMutedBrush}" />
+                </StackPanel>
+                <Button DockPanel.Dock="Left"
+                        Content="تحديث القائمة"
+                        Style="{StaticResource NavyOutlineButtonStyle}"
+                        Command="{Binding Devices.RefreshDevicesCommand}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center" />
+            </DockPanel>
+
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="340" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- QR & Temporary Pairing Token Card -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="ربط جهاز Android جديد" FontSize="17" FontWeight="Bold" Margin="0,0,0,8" />
+                        <TextBlock Text="يعمل الربط عبر الراوتر الأساسي أو عبر نقطة الاتصال الاحتياطية (Windows Hotspot) بمصادقة آمنة."
+                                   FontSize="12" Foreground="{StaticResource SlateMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,14" />
+
+                        <Button Content="إنشاء رمز QR ورمز ربط مؤقت"
+                                Style="{StaticResource GoldActionButtonStyle}"
+                                Command="{Binding Devices.GeneratePairingCommand}"
+                                CommandParameter="{Binding CurrentUser}"
+                                Margin="0,0,0,14" />
+
+                        <Border Background="{StaticResource IvoryCanvasBrush}"
+                                BorderBrush="{StaticResource ChampagneGoldBrush}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="12"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,12">
+                            <Image Source="{Binding Devices.QrImage}" Width="190" Height="190" />
+                        </Border>
+
+                        <StackPanel HorizontalAlignment="Center"
+                                    Visibility="{Binding Devices.PairingTokenCode, Converter={StaticResource StringToVis}}">
+                            <TextBlock Text="رمز الربط المؤقت:" FontSize="12" Foreground="{StaticResource SlateMutedBrush}" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding Devices.PairingTokenCode}"
+                                       FontSize="26" FontWeight="Bold" Foreground="{StaticResource NavyPrimaryBrush}"
+                                       HorizontalAlignment="Center" Margin="0,2,0,4" />
+                            <TextBlock Text="{Binding Devices.PrimaryServerUrl}"
+                                       FontSize="12" Foreground="{StaticResource SlateMutedBrush}" HorizontalAlignment="Center" />
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding Devices.StatusFeedback}"
+                                   FontSize="12" Foreground="{StaticResource EmeraldSuccessBrush}"
+                                   TextWrapping="Wrap" Margin="0,10,0,0"
+                                   Visibility="{Binding Devices.StatusFeedback, Converter={StaticResource StringToVis}}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Connected Devices Table -->
+                <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="الأجهزة المسجلة وحالات الاتصال الفورية" FontSize="17" FontWeight="Bold" Margin="0,0,0,12" />
+                        <DataGrid ItemsSource="{Binding Devices.Devices}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  CanUserAddRows="False"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal"
+                                  Background="Transparent"
+                                  BorderThickness="0"
+                                  MinHeight="320">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="اسم الجهاز" Binding="{Binding DeviceName}" Width="140" />
+                                <DataGridTextColumn Header="النوع" Binding="{Binding Platform}" Width="105" />
+                                <DataGridTextColumn Header="الموظف المرتبط" Binding="{Binding AssignedEmployeeName}" Width="120" />
+                                <DataGridTextColumn Header="الحالة" Binding="{Binding Status}" Width="95" />
+                                <DataGridTextColumn Header="عنوان IP" Binding="{Binding LastKnownIpAddress}" Width="110" />
+                                <DataGridTextColumn Header="آخر ظهور (UTC)" Binding="{Binding LastSeenAtUtc, StringFormat={}{0:MM-dd HH:mm:ss}}" Width="115" />
+                                <DataGridTemplateColumn Header="إجراء" Width="150">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Content="قبول/تبديل"
+                                                        Padding="8,4" Margin="2"
+                                                        Command="{Binding DataContext.Devices.ToggleApprovalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Content="فصل وإلغاء"
+                                                        Padding="8,4" Margin="2"
+                                                        Foreground="{StaticResource CrimsonDangerBrush}"
+                                                        Command="{Binding DataContext.Devices.RevokeDeviceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

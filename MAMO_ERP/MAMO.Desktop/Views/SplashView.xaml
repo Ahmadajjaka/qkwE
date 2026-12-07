@@ -1,0 +1,77 @@
+<UserControl x:Class="MAMO.Desktop.Views.SplashView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft"
+             Background="{StaticResource NavyPrimaryBrush}">
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="OuterHex"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" Duration="0:0:0.9" />
+                    <DoubleAnimation Storyboard.TargetName="InnerDiamond"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" BeginTime="0:0:0.35" Duration="0:0:0.8" />
+                    <DoubleAnimation Storyboard.TargetName="BrandBlock"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" BeginTime="0:0:0.55" Duration="0:0:0.8" />
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="460">
+            <!-- Geometric MAMO Emblem -->
+            <Grid Width="130" Height="130" HorizontalAlignment="Center" Margin="0,0,0,26">
+                <Polygon x:Name="OuterHex"
+                         Opacity="0"
+                         Points="65,4 118,34 118,96 65,126 12,96 12,34"
+                         Stroke="{StaticResource ChampagneGoldBrush}"
+                         StrokeThickness="2.5"
+                         Fill="{StaticResource NavySurfaceBrush}" />
+                <Polygon x:Name="InnerDiamond"
+                         Opacity="0"
+                         Points="65,24 98,65 65,106 32,65"
+                         Stroke="{StaticResource ChampagneSoftBrush}"
+                         StrokeThickness="1.8"
+                         Fill="Transparent" />
+                <TextBlock Text="M"
+                           FontSize="38"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource ChampagneGoldBrush}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Grid>
+
+            <StackPanel x:Name="BrandBlock" Opacity="0" HorizontalAlignment="Center">
+                <TextBlock Text="MAMO ERP"
+                           FontSize="34"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource IvoryCanvasBrush}"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="إدارة أحمد نوار المامو"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource ChampagneSoftBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,6,0,24" />
+            </StackPanel>
+
+            <ProgressBar Value="{Binding ProgressValue}"
+                         Maximum="100"
+                         Height="6"
+                         Foreground="{StaticResource ChampagneGoldBrush}"
+                         Background="{StaticResource NavySurfaceBrush}"
+                         BorderThickness="0"
+                         Margin="24,0,24,12" />
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       FontSize="13"
+                       Foreground="{StaticResource ChampagneSoftBrush}"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</UserControl>

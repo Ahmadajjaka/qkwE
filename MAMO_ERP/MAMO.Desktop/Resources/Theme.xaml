@@ -1,0 +1,132 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- MAMO ERP Luxury Color Palette -->
+    <Color x:Key="NavyPrimaryColor">#0B1426</Color>
+    <Color x:Key="NavySurfaceColor">#111E36</Color>
+    <Color x:Key="NavyElevatedColor">#182947</Color>
+    <Color x:Key="ChampagneGoldColor">#D4AF37</Color>
+    <Color x:Key="ChampagneSoftColor">#E8CFA0</Color>
+    <Color x:Key="IvoryCanvasColor">#FAF8F2</Color>
+    <Color x:Key="CardSurfaceColor">#FFFFFF</Color>
+    <Color x:Key="SlateMutedColor">#64748B</Color>
+    <Color x:Key="BorderHairlineColor">#E2E8F0</Color>
+    <Color x:Key="EmeraldSuccessColor">#0F9D58</Color>
+    <Color x:Key="AmberWarningColor">#D97706</Color>
+    <Color x:Key="CrimsonDangerColor">#DC2626</Color>
+
+    <SolidColorBrush x:Key="NavyPrimaryBrush" Color="{StaticResource NavyPrimaryColor}" />
+    <SolidColorBrush x:Key="NavySurfaceBrush" Color="{StaticResource NavySurfaceColor}" />
+    <SolidColorBrush x:Key="NavyElevatedBrush" Color="{StaticResource NavyElevatedColor}" />
+    <SolidColorBrush x:Key="ChampagneGoldBrush" Color="{StaticResource ChampagneGoldColor}" />
+    <SolidColorBrush x:Key="ChampagneSoftBrush" Color="{StaticResource ChampagneSoftColor}" />
+    <SolidColorBrush x:Key="IvoryCanvasBrush" Color="{StaticResource IvoryCanvasColor}" />
+    <SolidColorBrush x:Key="CardSurfaceBrush" Color="{StaticResource CardSurfaceColor}" />
+    <SolidColorBrush x:Key="SlateMutedBrush" Color="{StaticResource SlateMutedColor}" />
+    <SolidColorBrush x:Key="BorderHairlineBrush" Color="{StaticResource BorderHairlineColor}" />
+    <SolidColorBrush x:Key="EmeraldSuccessBrush" Color="{StaticResource EmeraldSuccessColor}" />
+    <SolidColorBrush x:Key="AmberWarningBrush" Color="{StaticResource AmberWarningColor}" />
+    <SolidColorBrush x:Key="CrimsonDangerBrush" Color="{StaticResource CrimsonDangerColor}" />
+
+    <FontFamily x:Key="ArabicFont">Cairo, Tajawal, Segoe UI, Tahoma</FontFamily>
+
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource ArabicFont}" />
+        <Setter Property="Foreground" Value="{StaticResource NavyPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="CardBorderStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource CardSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderHairlineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="18" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="14" ShadowDepth="2" Opacity="0.06" Color="#0B1426" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GoldActionButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource ArabicFont}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="18,10" />
+        <Setter Property="Background" Value="{StaticResource ChampagneGoldBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource NavyPrimaryBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource ChampagneSoftBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NavyOutlineButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource ArabicFont}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="14,9" />
+        <Setter Property="Background" Value="{StaticResource NavySurfaceBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource IvoryCanvasBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource ChampagneGoldBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource NavyElevatedBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LuxuryTextBoxStyle" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource ArabicFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="Background" Value="#FFFFFF" />
+        <Setter Property="Foreground" Value="{StaticResource NavyPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderHairlineBrush}" />
+        <Setter Property="BorderThickness" Value="1.5" />
+    </Style>
+
+    <Style x:Key="LuxuryPasswordBoxStyle" TargetType="PasswordBox">
+        <Setter Property="FontFamily" Value="{StaticResource ArabicFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="Background" Value="#FFFFFF" />
+        <Setter Property="Foreground" Value="{StaticResource NavyPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderHairlineBrush}" />
+        <Setter Property="BorderThickness" Value="1.5" />
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,25 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# .NET & WPF
+bin/
+obj/
+.vs/
+publish/
+*.user
+*.db
+*.db-wal
+*.db-shm
+
+# Android & Gradle
+.gradle/
+local.properties
+*.iml
+.idea/
+MAMO_ERP/MAMO.Android/app/build/

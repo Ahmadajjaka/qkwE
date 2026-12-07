@@ -1,0 +1,46 @@
+name: Build Windows EXE & Run .NET Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore solution
+        run: dotnet restore MAMO_ERP/MAMO.sln
+
+      - name: Build solution (Release)
+        run: dotnet build MAMO_ERP/MAMO.sln --configuration Release --no-restore
+
+      - name: Run automated tests
+        run: dotnet test MAMO_ERP/MAMO.Tests/MAMO.Tests.csproj --configuration Release --no-build --verbosity normal
+
+      - name: Publish Self-Contained Windows EXE (win-x64)
+        run: >
+          dotnet publish MAMO_ERP/MAMO.Desktop/MAMO.Desktop.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishReadyToRun=true
+          --output ./publish/MAMO_ERP_Windows_x64
+
+      - name: Upload Windows EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MAMO-ERP-Windows-x64
+          path: ./publish/MAMO_ERP_Windows_x64
+          retention-days: 30

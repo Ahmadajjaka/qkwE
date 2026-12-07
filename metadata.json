@@ -1,0 +1,6 @@
+{
+  "name": "MAMO ERP - إدارة أحمد نوار المامو",
+  "description": "نظام إدارة ومحاسبة متكامل متعدد الأجهزة (Windows .NET 10 WPF + ASP.NET Core SignalR + SQLite + Android Kotlin) مع نقطة اتصال احتياطية وخطوط بناء GitHub Actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

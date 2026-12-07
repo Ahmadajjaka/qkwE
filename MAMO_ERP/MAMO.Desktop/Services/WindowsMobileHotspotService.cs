@@ -4,7 +4,25 @@ using MAMO.Core.Enums;
 using MAMO.Core.Interfaces;
 using MAMO.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using Windows.Devices.WiFi;
+
+
+private Task<NetworkOperatorTetheringManager?> TryResolveManagerAsync()
+{
+    if (_tetheringManager is not null)
+        return Task.FromResult<NetworkOperatorTetheringManager?>(_tetheringManager);
+
+    var profile = NetworkInformation.GetInternetConnectionProfile();
+
+    if (profile is null)
+        return Task.FromResult<NetworkOperatorTetheringManager?>(null);
+
+    _tetheringManager =
+        NetworkOperatorTetheringManager.CreateFromConnectionProfile(profile);
+
+    return Task.FromResult<NetworkOperatorTetheringManager?>(_tetheringManager);
+}
+
+
 using Windows.Networking.NetworkOperators;
 
 namespace MAMO.Desktop.Services;

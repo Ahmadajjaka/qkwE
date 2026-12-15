@@ -1,15 +1,19 @@
-name: Build Windows EXE & Run .NET Tests
+name: Build MAMO ERP Windows EXE, Setup & Tests
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, feature/windows-enterprise-installer ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-windows:
     runs-on: windows-latest
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -27,20 +31,48 @@ jobs:
         run: dotnet build MAMO_ERP/MAMO.sln --configuration Release --no-restore
 
       - name: Run automated tests
-        run: dotnet test MAMO_ERP/MAMO.Tests/MAMO.Tests.csproj --configuration Release --no-build --verbosity normal
+        run: dotnet test MAMO_ERP/MAMO.Tests/MAMO.Tests.csproj --configuration Release --no-build --logger "console;verbosity=normal"
 
-      - name: Publish Self-Contained Windows EXE (win-x64)
-        run: >
-          dotnet publish MAMO_ERP/MAMO.Desktop/MAMO.Desktop.csproj
-          --configuration Release
-          --runtime win-x64
-          --self-contained true
-          -p:PublishReadyToRun=true
-          --output ./publish/MAMO_ERP_Windows_x64
+      - name: Publish self-contained Windows application
+        shell: pwsh
+        run: |
+          dotnet publish MAMO_ERP/MAMO.Desktop/MAMO.Desktop.csproj `
+            --configuration Release `
+            --runtime win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:PublishReadyToRun=true `
+            --output ./publish/MAMO_ERP_Windows_x64
+          if (!(Test-Path "./publish/MAMO_ERP_Windows_x64/MAMO.ERP.exe")) {
+            throw "MAMO.ERP.exe was not produced."
+          }
 
-      - name: Upload Windows EXE Artifact
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build Windows Setup installer
+        shell: pwsh
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $compiler)) { throw "Inno Setup compiler not found at $compiler" }
+          & $compiler ".github/installer/MAMO-ERP.iss"
+          if (!(Test-Path "./publish/setup/MAMO-ERP-Setup-x64.exe")) {
+            throw "Setup installer was not produced."
+          }
+
+      - name: Upload standalone EXE package
         uses: actions/upload-artifact@v4
         with:
-          name: MAMO-ERP-Windows-x64
-          path: ./publish/MAMO_ERP_Windows_x64
+          name: MAMO-ERP-Portable-Windows-x64
+          path: ./publish/MAMO_ERP_Windows_x64/
+          retention-days: 30
+
+      - name: Upload Windows Setup installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: MAMO-ERP-Setup-Windows-x64
+          path: ./publish/setup/MAMO-ERP-Setup-x64.exe
           retention-days: 30
